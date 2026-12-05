@@ -1,4 +1,5 @@
-# Tema 8 - Demonstrarea unui Atac DoS asupra unui PLC simulat
+# Tema 8
+# Demonstrarea unui Atac DoS asupra unui PLC simulat
 
 ## Cerinta temei
 
