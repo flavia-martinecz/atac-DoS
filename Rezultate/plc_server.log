@@ -1,80 +1,78 @@
-2026-12-01 21:58:20,534 | INFO | Server PLC pornit pe 127.0.0.1:5020 | mod=VULNERABIL
-2026-12-01 21:58:44,878 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|600.0
-2026-12-01 21:58:45,404 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|560.0
-2026-12-01 21:58:45,931 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|520.0
-2026-12-01 21:58:46,458 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|480.0
-2026-12-01 21:58:46,985 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|440.0
-2026-12-01 21:58:47,512 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|400.0
-2026-12-01 21:58:48,039 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|440.0
-2026-12-01 21:58:48,565 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|480.0
-2026-12-01 21:58:49,091 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|560.0
-2026-12-01 21:58:49,617 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|600.0
-2026-12-01 21:58:50,144 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|640.0
-2026-12-01 21:58:50,672 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|680.0
-2026-12-01 21:58:51,198 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|720.0
-2026-12-01 21:58:51,724 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|760.0
-2026-12-01 21:58:52,250 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|800.0
-2026-12-01 21:58:52,776 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|840.0
-2026-12-01 21:58:53,304 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|880.0
-2026-12-01 21:58:53,831 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|920.0
-2026-12-01 21:58:54,358 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|960.0
-2026-12-01 21:58:54,883 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1000.0
-2026-12-01 21:59:56,029 | INFO | Server PLC pornit pe 127.0.0.1:5020 | mod=VULNERABIL
-2026-12-01 22:00:16,286 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|920.0
-2026-12-01 22:00:18,368 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|760.0
-2026-12-01 22:00:20,274 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|600.0
-2026-12-01 22:00:22,341 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|440.0
-2026-12-01 22:00:24,435 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|520.0
-2026-12-01 22:01:35,628 | INFO | Server PLC pornit pe 127.0.0.1:5020 | mod=APARAT
-2026-12-01 22:01:47,417 | WARNING | IP suspect / posibil atac DoS detectat de la 127.0.0.2 (motiv=RATE_LIMIT)
-2026-12-01 22:01:47,648 | WARNING | Trafic anormal: primite/s=50, respinse/s=686
-2026-12-01 22:01:48,660 | WARNING | Trafic anormal: primite/s=50, respinse/s=2889
-2026-12-01 22:01:48,839 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1480.0
-2026-12-01 22:01:49,424 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1440.0
-2026-12-01 22:01:49,661 | WARNING | Trafic anormal: primite/s=52, respinse/s=3063
-2026-12-01 22:01:50,025 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1400.0
-2026-12-01 22:01:50,616 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1360.0
-2026-12-01 22:01:50,662 | WARNING | Trafic anormal: primite/s=52, respinse/s=2924
-2026-12-01 22:01:51,205 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1280.0
-2026-12-01 22:01:51,664 | WARNING | Trafic anormal: primite/s=51, respinse/s=3064
-2026-12-01 22:01:51,794 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1240.0
-2026-12-01 22:01:52,382 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1200.0
-2026-12-01 22:01:52,664 | WARNING | Trafic anormal: primite/s=52, respinse/s=3031
-2026-12-01 22:01:52,968 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1160.0
-2026-12-01 22:01:53,553 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1120.0
-2026-12-01 22:01:53,667 | WARNING | Trafic anormal: primite/s=52, respinse/s=2997
-2026-12-01 22:01:54,142 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1080.0
-2026-12-01 22:01:54,669 | WARNING | Trafic anormal: primite/s=51, respinse/s=2997
-2026-12-01 22:01:54,730 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1000.0
-2026-12-01 22:01:55,319 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|960.0
-2026-12-01 22:01:55,670 | WARNING | Trafic anormal: primite/s=52, respinse/s=2987
-2026-12-01 22:01:55,921 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|920.0
-2026-12-01 22:01:56,551 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|880.0
-2026-12-01 22:01:56,671 | WARNING | Trafic anormal: primite/s=52, respinse/s=2954
-2026-12-01 22:01:57,139 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|840.0
-2026-12-01 22:01:57,674 | WARNING | Trafic anormal: primite/s=51, respinse/s=3006
-2026-12-01 22:01:57,727 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|760.0
-2026-12-01 22:01:58,314 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|720.0
-2026-12-01 22:01:58,675 | WARNING | Trafic anormal: primite/s=52, respinse/s=2982
-2026-12-01 22:01:58,902 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|680.0
-2026-12-01 22:01:59,557 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|640.0
-2026-12-01 22:01:59,676 | WARNING | Trafic anormal: primite/s=52, respinse/s=2951
-2026-12-01 22:02:00,144 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|600.0
-2026-12-01 22:02:00,683 | WARNING | Trafic anormal: primite/s=51, respinse/s=2987
-2026-12-01 22:02:01,684 | WARNING | Trafic anormal: primite/s=50, respinse/s=2925
-2026-12-01 22:02:02,686 | WARNING | Trafic anormal: primite/s=50, respinse/s=2986
-2026-12-01 22:02:03,688 | WARNING | Trafic anormal: primite/s=50, respinse/s=2894
-2026-12-01 22:02:04,689 | WARNING | Trafic anormal: primite/s=50, respinse/s=3006
-2026-12-01 22:02:05,692 | WARNING | Trafic anormal: primite/s=50, respinse/s=3002
-2026-12-01 22:02:06,693 | WARNING | Trafic anormal: primite/s=50, respinse/s=2967
-2026-12-01 22:02:07,695 | WARNING | Trafic anormal: primite/s=50, respinse/s=3031
-2026-12-01 22:02:08,697 | WARNING | Trafic anormal: primite/s=50, respinse/s=2915
-2026-12-01 22:02:09,725 | WARNING | Trafic anormal: primite/s=50, respinse/s=3042
-2026-12-01 22:02:10,726 | WARNING | Trafic anormal: primite/s=50, respinse/s=3001
-2026-12-01 22:02:11,728 | WARNING | Trafic anormal: primite/s=50, respinse/s=2974
-2026-12-01 22:02:12,729 | WARNING | Trafic anormal: primite/s=50, respinse/s=3004
-2026-12-01 22:02:13,730 | WARNING | Trafic anormal: primite/s=50, respinse/s=3002
-2026-12-01 22:02:14,732 | WARNING | Trafic anormal: primite/s=50, respinse/s=2835
-2026-12-01 22:02:15,734 | WARNING | Trafic anormal: primite/s=50, respinse/s=3013
-2026-12-01 22:02:16,736 | WARNING | Trafic anormal: primite/s=50, respinse/s=2995
-2026-12-01 22:02:17,738 | WARNING | Trafic anormal: primite/s=50, respinse/s=2695
+2026-12-05 16:49:25,475 | INFO | Server PLC pornit pe 127.0.0.1:5020 | mod=VULNERABIL
+2026-12-05 16:49:28,420 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|900.0
+2026-12-05 16:49:28,947 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|940.0
+2026-12-05 16:49:29,474 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|980.0
+2026-12-05 16:49:30,000 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1060.0
+2026-12-05 16:49:30,527 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1100.0
+2026-12-05 16:49:31,054 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1140.0
+2026-12-05 16:49:31,581 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1180.0
+2026-12-05 16:49:32,105 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1220.0
+2026-12-05 16:49:32,631 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1260.0
+2026-12-05 16:49:33,157 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1300.0
+2026-12-05 16:49:33,684 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1340.0
+2026-12-05 16:49:34,211 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1380.0
+2026-12-05 16:49:34,733 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1420.0
+2026-12-05 16:49:35,259 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1460.0
+2026-12-05 16:49:35,783 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1500.0
+2026-12-05 16:49:36,306 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1540.0
+2026-12-05 16:49:36,832 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1580.0
+2026-12-05 16:49:37,359 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1600.0
+2026-12-05 16:49:37,886 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1560.0
+2026-12-05 16:49:38,413 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1520.0
+2026-12-05 16:52:17,985 | INFO | Server PLC pornit pe 127.0.0.1:5020 | mod=VULNERABIL
+2026-12-05 16:52:26,716 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1380.0
+2026-12-05 16:52:43,107 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|560.0
+2026-12-05 16:56:18,418 | INFO | Server PLC pornit pe 127.0.0.1:5020 | mod=APARAT
+2026-12-05 16:56:20,320 | WARNING | IP suspect / posibil atac DoS detectat de la 127.0.0.2 (motiv=RATE_LIMIT)
+2026-12-05 16:56:20,429 | WARNING | Trafic anormal: primite/s=48, respinse/s=284
+2026-12-05 16:56:21,431 | WARNING | Trafic anormal: primite/s=52, respinse/s=2963
+2026-12-05 16:56:22,433 | WARNING | Trafic anormal: primite/s=50, respinse/s=2831
+2026-12-05 16:56:22,679 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1020.0
+2026-12-05 16:56:23,268 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1060.0
+2026-12-05 16:56:23,435 | WARNING | Trafic anormal: primite/s=52, respinse/s=2912
+2026-12-05 16:56:23,865 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1100.0
+2026-12-05 16:56:24,436 | WARNING | Trafic anormal: primite/s=52, respinse/s=3031
+2026-12-05 16:56:24,468 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1180.0
+2026-12-05 16:56:25,151 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1220.0
+2026-12-05 16:56:25,437 | WARNING | Trafic anormal: primite/s=51, respinse/s=3038
+2026-12-05 16:56:25,743 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1260.0
+2026-12-05 16:56:26,333 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1300.0
+2026-12-05 16:56:26,439 | WARNING | Trafic anormal: primite/s=52, respinse/s=2960
+2026-12-05 16:56:26,918 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1340.0
+2026-12-05 16:56:27,440 | WARNING | Trafic anormal: primite/s=51, respinse/s=3090
+2026-12-05 16:56:27,503 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1420.0
+2026-12-05 16:56:28,155 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1460.0
+2026-12-05 16:56:28,440 | WARNING | Trafic anormal: primite/s=52, respinse/s=3092
+2026-12-05 16:56:28,745 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1500.0
+2026-12-05 16:56:29,329 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1540.0
+2026-12-05 16:56:29,441 | WARNING | Trafic anormal: primite/s=52, respinse/s=3089
+2026-12-05 16:56:29,913 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1580.0
+2026-12-05 16:56:30,445 | WARNING | Trafic anormal: primite/s=51, respinse/s=3027
+2026-12-05 16:56:30,498 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1560.0
+2026-12-05 16:56:31,157 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1520.0
+2026-12-05 16:56:31,446 | WARNING | Trafic anormal: primite/s=52, respinse/s=3061
+2026-12-05 16:56:31,744 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1480.0
+2026-12-05 16:56:32,327 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1440.0
+2026-12-05 16:56:32,446 | WARNING | Trafic anormal: primite/s=52, respinse/s=3026
+2026-12-05 16:56:32,910 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1400.0
+2026-12-05 16:56:33,447 | WARNING | Trafic anormal: primite/s=51, respinse/s=3097
+2026-12-05 16:56:33,498 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1320.0
+2026-12-05 16:56:34,150 | INFO | Cerere legitima (HMI) de la 127.0.0.1 -> OK|1280.0
+2026-12-05 16:56:34,448 | WARNING | Trafic anormal: primite/s=52, respinse/s=3066
+2026-12-05 16:56:35,448 | WARNING | Trafic anormal: primite/s=50, respinse/s=2971
+2026-12-05 16:56:36,451 | WARNING | Trafic anormal: primite/s=50, respinse/s=3015
+2026-12-05 16:56:37,452 | WARNING | Trafic anormal: primite/s=50, respinse/s=3058
+2026-12-05 16:56:38,452 | WARNING | Trafic anormal: primite/s=50, respinse/s=3075
+2026-12-05 16:56:39,455 | WARNING | Trafic anormal: primite/s=50, respinse/s=2988
+2026-12-05 16:56:40,457 | WARNING | Trafic anormal: primite/s=50, respinse/s=3108
+2026-12-05 16:56:41,458 | WARNING | Trafic anormal: primite/s=50, respinse/s=3020
+2026-12-05 16:56:42,458 | WARNING | Trafic anormal: primite/s=50, respinse/s=2970
+2026-12-05 16:56:43,461 | WARNING | Trafic anormal: primite/s=50, respinse/s=3019
+2026-12-05 16:56:44,463 | WARNING | Trafic anormal: primite/s=50, respinse/s=2984
+2026-12-05 16:56:45,465 | WARNING | Trafic anormal: primite/s=50, respinse/s=3039
+2026-12-05 16:56:46,468 | WARNING | Trafic anormal: primite/s=50, respinse/s=3076
+2026-12-05 16:56:47,470 | WARNING | Trafic anormal: primite/s=50, respinse/s=2924
+2026-12-05 16:56:48,471 | WARNING | Trafic anormal: primite/s=50, respinse/s=3085
+2026-12-05 16:56:49,472 | WARNING | Trafic anormal: primite/s=50, respinse/s=2989
+2026-12-05 16:56:50,475 | WARNING | Trafic anormal: primite/s=50, respinse/s=2989
+2026-12-05 16:56:51,476 | WARNING | Trafic anormal: primite/s=0, respinse/s=230

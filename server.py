@@ -1,21 +1,3 @@
-#!/usr/bin/env python3
-"""
-server.py - Server care imita un PLC (Tema 8: Demonstrarea unui atac DoS)
-
-Doua moduri de rulare:
-  python server.py            -> mod VULNERABIL (procesare seriala, fara control de admitere)
-  python server.py --defend   -> mod APARAT (rate limiting + coada de procesare cu workeri)
-
-Protocol (text, inspirat din Modbus, o cerere per conexiune TCP):
-  Cerere:  READ|<reg>|<label>          sau  WRITE|<reg>|<val>|<label>
-  Raspuns: OK|<valoare>                sau  ERR|<motiv>
-
-Serverul simuleaza un proces industrial: registrul 1 = temperatura unui cuptor
-cu arc electric dintr-o otelarie (grade Celsius), care se modifica in timp.
-Clientul legitim (HMI) o citeste periodic, ca un operator care supravegheaza
-cuptorul. Toate evenimentele importante sunt scrise in fisierul Rezultate/plc_server.log.
-"""
-
 import argparse
 import logging
 import os
@@ -23,31 +5,29 @@ import queue
 import socket
 import threading
 import time
-from collections import deque
 
 HOST = "127.0.0.1"
 PORT = 5020
-PROCESS_DELAY = 0.02        # 20 ms: simuleaza ciclul de scanare al unui PLC
+PROCESS_DELAY = 0.02
 
-# --- Parametri de aparare (folositi doar in modul --defend) ---
-NUM_WORKERS = 8             # numar fix de fire care proceseaza cereri (coada)
-QUEUE_MAX = 100             # cate conexiuni pot astepta in coada
-RATE_MAX = 50               # cereri/secunda permise de la un singur IP
-RATE_WINDOW = 1.0           # fereastra pentru rate limiting (secunde)
+# Parametri de aparare (pentru modul --defend)
+NUM_WORKERS = 8 
+QUEUE_MAX = 100 
+RATE_MAX = 50   
 
-# --- Stare simulata a procesului condus de PLC ---
-registers = {1: 700.0, 2: 0.0}  # reg1 = temperatura cuptor (grade C), reg2 = stare arc
-TEMP_MIN = 400.0                # temperatura minima simulata (grade C)
-TEMP_MAX = 1600.0               # temperatura maxima simulata (otel topit ~1600 C)
-TEMP_STEP = 40.0                # cu cat se modifica temperatura la fiecare pas
+# Stare simulata a procesului condus de PLC
+registers = {1: 700.0} 
+LEVEL_MIN = 400.0      
+LEVEL_MAX = 1600.0     
+LEVEL_STEP = 40.0      
 reg_lock = threading.Lock()
 
-# --- Statistici globale ---
+# Statistici globale
 stat_lock = threading.Lock()
 stats = {"received": 0, "served": 0, "rejected": 0}
 attack_flagged = False
 
-# --- Rate limiting: istoricul cererilor pe fiecare IP ---
+# Rate limiting: cate cereri a trimis fiecare IP in secunda curenta
 req_times = {}
 rate_lock = threading.Lock()
 
@@ -89,12 +69,11 @@ def handle_conn(conn, addr):
         if not raw:
             return
         label = raw.decode(errors="ignore").strip().split("|")[-1]
-        time.sleep(PROCESS_DELAY)          # simuleaza munca PLC-ului
+        time.sleep(PROCESS_DELAY)          # simulare PLC
         resp = process_request(raw)
         conn.sendall(resp)
         with stat_lock:
             stats["served"] += 1
-        # logam individual doar cererile legitime (volum mic, lizibil)
         if label == "HMI":
             logging.info("Cerere legitima (HMI) de la %s -> %s",
                          addr[0], resp.decode().strip())
@@ -128,35 +107,33 @@ def reject(conn, addr, reason):
 
 
 def rate_limited(ip) -> bool:
-    """True daca IP-ul a depasit RATE_MAX cereri in ultima secunda."""
-    now = time.time()
+    """True daca IP-ul a depasit RATE_MAX cereri in secunda curenta."""
+    now = int(time.time()) 
     with rate_lock:
-        dq = req_times.setdefault(ip, deque())
-        while dq and now - dq[0] > RATE_WINDOW:
-            dq.popleft()
-        if len(dq) >= RATE_MAX:
-            return True
-        dq.append(now)
-        return False
+        sec, count = req_times.get(ip, (now, 0))
+        if sec != now:
+            sec, count = now, 0
+        count += 1
+        req_times[ip] = (sec, count)
+        return count > RATE_MAX
 
 
 def process_sim():
-    """Simuleaza procesul: temperatura cuptorului urca si coboara ciclic,
-    intre TEMP_MIN si TEMP_MAX (ca intr-o sarja de topire)."""
+    """Simuleaza procesul: nivelul apei din rezervor urca si coboara ciclic,
+    intre LEVEL_MIN si LEVEL_MAX (ca intr-un ciclu de umplere/golire)."""
     rising = True
     while True:
         time.sleep(0.5)
         with reg_lock:
             if rising:
-                registers[1] += TEMP_STEP
-                if registers[1] >= TEMP_MAX:
+                registers[1] += LEVEL_STEP
+                if registers[1] >= LEVEL_MAX:
                     rising = False
             else:
-                registers[1] -= TEMP_STEP
-                if registers[1] <= TEMP_MIN:
+                registers[1] -= LEVEL_STEP
+                if registers[1] <= LEVEL_MIN:
                     rising = True
-            # limitare: temperatura ramane mereu in intervalul fizic [MIN, MAX]
-            registers[1] = max(TEMP_MIN, min(TEMP_MAX, registers[1]))
+            registers[1] = max(LEVEL_MIN, min(LEVEL_MAX, registers[1]))
 
 
 def stats_printer():
@@ -175,7 +152,7 @@ def stats_printer():
             level = registers[1]
         print(f"[{time.strftime('%H:%M:%S')}] primite/s={d_recv:6d}  "
               f"servite/s={d_serv:6d}  respinse/s={d_rej:6d}  "
-              f"temperatura={level:6.0f} C", flush=True)
+              f"nivel={level:6.0f} cm", flush=True)
         if d_rej > 0:
             logging.warning("Trafic anormal: primite/s=%d, respinse/s=%d", d_recv, d_rej)
 
@@ -204,16 +181,14 @@ def main():
     srv.bind((HOST, PORT))
     srv.listen(128)
 
-    work_q = None
+    work_q = queue.Queue(maxsize=QUEUE_MAX)   # folosita doar in modul --defend
+
+    def worker():
+        while True:
+            conn, addr = work_q.get()
+            handle_conn(conn, addr)
+
     if args.defend:
-        work_q = queue.Queue(maxsize=QUEUE_MAX)
-
-        def worker():
-            while True:
-                conn, addr = work_q.get()
-                handle_conn(conn, addr)
-                work_q.task_done()
-
         for _ in range(NUM_WORKERS):
             threading.Thread(target=worker, daemon=True).start()
 
@@ -225,15 +200,13 @@ def main():
                 if rate_limited(addr[0]):
                     reject(conn, addr, "RATE_LIMIT")
                     continue
-                # Aparare 2: coada marginita + pool fix de workeri
+                # Aparare 2
                 try:
                     work_q.put_nowait((conn, addr))
                 except queue.Full:
                     reject(conn, addr, "BUSY")
             else:
-                # Mod vulnerabil: niciun control de admitere. PLC-ul are capacitate
-                # limitata (procesare seriala, un ciclu de scanare pe rand), asa ca
-                # sub flood cererile se aglomereaza si clientul legitim e infometat.
+                # Mod vulnerabil
                 handle_conn(conn, addr)
     except KeyboardInterrupt:
         pass
@@ -243,7 +216,7 @@ def main():
         logging.info("Server oprit. Total: primite=%d, servite=%d, respinse=%d",
                      s["received"], s["served"], s["rejected"])
         print("\n" + "=" * 66)
-        print(" Server PLC (cuptor cu arc electric, Otelaria) oprit")
+        print(" Server PLC (baraj / hidrocentrala) oprit")
         print("=" * 66)
         print(f" Mod               : {mode}")
         print(f" Cereri primite    : {s['received']}")
@@ -251,7 +224,7 @@ def main():
         print(f" Cereri respinse   : {s['rejected']}")
         if attack_flagged:
             print(" Trafic anormal / posibil atac DoS a fost detectat in timpul rularii.")
-        print(f" Jurnal detaliat   : Rezultate/plc_server.log")
+        print(" Jurnal detaliat   : Rezultate/plc_server.log")
 
 
 if __name__ == "__main__":

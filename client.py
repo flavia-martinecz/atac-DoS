@@ -1,15 +1,3 @@
-#!/usr/bin/env python3
-"""
-client.py - Client legitim (HMI) care citeste periodic temperatura cuptorului
-de la serverul-PLC si masoara latenta fiecarei cereri.
-La final afiseaza un rezumat si salveaza rezultatele intr-un fisier CSV.
-
-Exemple:
-  python client.py --count 60 --interval 0.5 --out rezultate_normal.csv
-  python client.py --count 60 --interval 0.5 --out rezultate_atac.csv
-Fisierul CSV este salvat automat in folderul Rezultate/.
-"""
-
 import argparse
 import csv
 import os
@@ -18,7 +6,6 @@ import statistics
 import time
 
 HOST, PORT = "127.0.0.1", 5020
-
 
 def one_request(timeout):
     """Trimite o cerere READ si returneaza (ok, latenta_ms, raspuns)."""
@@ -48,9 +35,9 @@ def main():
 
     rows = []
     print("=" * 66)
-    print(" HMI OPERATOR - supraveghere cuptor cu arc electric (Otelaria)")
+    print(" HMI OPERATOR - supraveghere nivel baraj (hidrocentrala)")
     print("=" * 66)
-    print(f" Operatorul citeste temperatura cuptorului de {args.count} ori, "
+    print(f" Operatorul citeste nivelul apei din rezervor de {args.count} ori, "
           f"la fiecare {args.interval}s.")
     print(f" O citire e valida doar daca ajunge in {args.timeout}s "
           f"(deadline); altfel valoarea e deja depasita.\n")
@@ -59,15 +46,15 @@ def main():
         rows.append((i, round(lat, 1), "OK" if ok else "FAIL", resp))
         n = f"Citirea {i + 1:2d}/{args.count}"
         if ok:
-            temp = resp.split("|")[1]
-            print(f" [OK]     {n}: cuptor = {float(temp):6.0f} C   "
+            val = resp.split("|")[1]
+            print(f" [OK]     {n}: nivel = {float(val):6.0f} cm   "
                   f"(raspuns in {lat:5.0f} ms)")
         elif resp.startswith("ERR"):
             print(f" [RESPINS] {n}: serverul a refuzat cererea ({resp}) "
-                  f"- nu vedem cuptorul")
+                  f"- nu vedem nivelul")
         else:
             print(f" [EXPIRAT] {n}: niciun raspuns in {args.timeout}s "
-                  f"- operatorul NU vede cuptorul")
+                  f"- operatorul NU vede nivelul")
         time.sleep(args.interval)
 
     with open(args.out, "w", newline="") as f:

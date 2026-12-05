@@ -1,22 +1,9 @@
-#!/usr/bin/env python3
-"""
-plot_results.py - Compara grafic rezultatele clientului intre scenarii
-si genereaza imaginea Rezultate/comparatie.png.
-
-Exemplu (CSV-urile se afla in folderul Rezultate):
-  python plot_results.py vulnerabil=Rezultate\rezultate_atac.csv aparat=Rezultate\rezultate_aparat.csv
-
-Se pot da 1..N perechi eticheta=fisier.csv (ex. si "normal=Rezultate\rezultate_normal.csv").
-Necesita matplotlib:  pip install matplotlib
-"""
-
 import csv
 import os
 import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
 
 def load(path):
     idx, lat, ok = [], [], []
@@ -26,7 +13,6 @@ def load(path):
             lat.append(float(row["latency_ms"]))
             ok.append(row["status"] == "OK")
     return idx, lat, ok
-
 
 def main():
     if len(sys.argv) < 2:
@@ -40,8 +26,6 @@ def main():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
-    # Stanga: timpul de asteptare pe parcursul testului (cererile expirate
-    # apar la plafonul de timeout = deadline-ul operatorului)
     for label, (idx, lat, ok) in datasets:
         ax1.plot(idx, lat, marker=".", label=label)
     ax1.set_title("Timpul de raspuns al clientului legitim, cerere cu cerere")
@@ -50,8 +34,6 @@ def main():
     ax1.legend()
     ax1.grid(True, alpha=0.3)
 
-    # Dreapta: timp mediu de asteptare (peste TOATE cererile, inclusiv cele
-    # expirate) + rata de succes (cereri ajunse in deadline)
     labels, avg_lat, succ = [], [], []
     for label, (idx, lat, ok) in datasets:
         labels.append(label)
