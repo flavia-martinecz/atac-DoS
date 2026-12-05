@@ -1,11 +1,7 @@
 # Tema 8
 # Demonstrarea unui Atac DoS asupra unui PLC simulat
 
-## Cerinta temei
-
-**8. Demonstrarea unui Atac DoS**
-
-Sarcini:
+Cerinta temei:
 
 1. Construiti un server simplu care imita un PLC.
 2. Creati un client normal care trimite cereri legitime.
