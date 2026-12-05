@@ -10,8 +10,6 @@ Cerinta temei:
 5. Implementati solutii (rate limiting, cozi de procesare).
 6. Retestati si comparati rezultatele.
 
-(Maparea fiecarei sarcini pe cod este in sectiunea 6.)
-
 ## Povestea din spatele proiectului
 
 La o **hidrocentrala** (precum **Portile de Fier** de pe Dunare), apa este
