@@ -1,4 +1,5 @@
 # Tema 8
+
 # Demonstrarea unui Atac DoS asupra unui PLC simulat
 
 Cerinta temei:
@@ -39,17 +40,16 @@ Acest proiect simuleaza acel scenariu, local, pe un singur calculator:
 
 ## 1. Fisierele proiectului
 
-| Fisier                                     | Rol                                                            |
-| ------------------------------------------ | -------------------------------------------------------------- |
-| `server.py`                                | PLC-ul simulat. Doua moduri: vulnerabil si aparat.             |
-| `client.py`                                | Operatorul (HMI): citeste periodic, masoara timpul de raspuns. |
-| `attacker.py`                              | Atacul: inunda serverul cu conexiuni (flood DoS).              |
-| `plot_results.py`                          | Genereaza graficul comparativ din CSV-uri.                     |
-| `Rezultate/plc_server.log`                 | Jurnalul serverului (dovada evenimentelor).                    |
-| `Rezultate/rezultate_*.csv`                | Masuratorile operatorului, pentru fiecare scenariu.            |
-| `Rezultate/comparatie.png`                 | Graficul comparativ generat de `plot_results.py`.              |
-| `Documentatie/Atac-DoS.pptx`               | Prezentarea proiectului (16 slide-uri).                        |
-| `Documentatie/Discurs_Prezentare_DoS.docx` | Discursul, slide cu slide (~14 minute).                        |
+| Fisier                       | Rol                                                            |
+| ---------------------------- | -------------------------------------------------------------- |
+| `server.py`                  | PLC-ul simulat. Doua moduri: vulnerabil si aparat.             |
+| `client.py`                  | Operatorul (HMI): citeste periodic, masoara timpul de raspuns. |
+| `attacker.py`                | Atacul: inunda serverul cu conexiuni (flood DoS).              |
+| `plot_results.py`            | Genereaza graficul comparativ din CSV-uri.                     |
+| `Rezultate/plc_server.log`   | Jurnalul serverului (dovada evenimentelor).                    |
+| `Rezultate/rezultate_*.csv`  | Masuratorile operatorului, pentru fiecare scenariu.            |
+| `Rezultate/comparatie.png`   | Graficul comparativ generat de `plot_results.py`.              |
+| `Documentatie/Atac-DoS.pptx` | Prezentarea proiectului.                                       |
 
 ## 2. Cerinte
 
@@ -232,3 +232,7 @@ Prezentare: `findstr WARNING Rezultate\plc_server.log` (Windows).
 Captureaza pe interfata loopback, filtru `tcp.port == 5020`. Vei vedea
 cererile `READ|1|HMI` si raspunsurile `OK|...`, iar in timpul atacului un
 val masiv de conexiuni TCP - semnatura clara a unui flood.
+
+## 10. Licenta
+
+Proiectul este distribuit sub licenta MIT (vezi fisierul `LICENSE`).
